@@ -10,9 +10,12 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "bonsai-saplings-justfatlard";
+	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	/** A pot whose tree has just loaded, waiting for a quiet tick to be brought up to date. */
 	private record PotToSettle(ServerLevel level, BlockPos pot) {}
@@ -119,6 +122,6 @@ public class Main implements ModInitializer {
 
 		CreeperBonsai.register();
 
-		System.out.println("[" + MOD_ID + "] Loaded");
+		LOGGER.info("Loaded");
 	}
 }
