@@ -119,6 +119,12 @@ public class Main implements ModInitializer {
 				Bonsai.settle(next.level(), next.pot());
 			}
 		});
+		// A queued pot names the level it was in, and that level is gone once the server stops:
+		// the next world opened in the same game starts with nothing waiting.
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			toSettle.clear();
+			queued.clear();
+		});
 
 		CreeperBonsai.register();
 
