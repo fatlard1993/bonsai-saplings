@@ -3,6 +3,11 @@
     "Put a sapling in a flower pot and it grows a little tree at pot size. Sneak and cut it back with shears and it comes up as a different shape."
   ],
   "versions": {
+    "1.0.7": [
+      "Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout.",
+      "Pots waiting to be brought up to date are forgotten when the server stops, so none carries over into the next world opened in the same game.",
+      "The short description says a pot grows a little tree of its own kind that shears reshape, rather than calling it bonsai-shaped."
+    ],
     "1.0.6": [
       "A demo to play in PvP Dimensions' onboarding."
     ],
