@@ -3,7 +3,7 @@
   "id": "bonsai-saplings-justfatlard",
   "version": "${version}",
   "name": "Bonsai Saplings",
-  "description": "A sapling in a pot grows a little tree, shaped the way a bonsai is shaped",
+  "description": "A sapling in a pot grows a little tree of its kind, and shears cut it into new shapes",
   "authors": [
     "justfatlard"
   ],
