@@ -3,6 +3,9 @@
     "Put a sapling in a flower pot and it grows a little tree at pot size. Sneak and cut it back with shears and it comes up as a different shape."
   ],
   "versions": {
+    "1.0.8": [
+      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+    ],
     "1.0.7": [
       "Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout.",
       "Pots waiting to be brought up to date are forgotten when the server stops, so none carries over into the next world opened in the same game.",
