@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Gardener", "disguise": "minecraft:villager" },
     "name": "Bonsai Saplings",
     "icon": "minecraft:flower_pot",
     "about": [
