@@ -85,7 +85,7 @@ public final class Cachepot {
 			BonsaiTree.plantFromItem(level, pos, stack.getItem(), potless, shape, turn);
 		}
 		if (!player.getAbilities().instabuild) stack.shrink(1);
-		level.playSound(null, pos, SoundEvents.ROOTED_DIRT_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
+		level.playSound(null, pos, SoundEvents.ROOTED_DIRT.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8F, 1.0F);
 		level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
 		return InteractionResult.SUCCESS;
 	}

@@ -68,7 +68,7 @@ public final class CreeperBonsai {
 		if (!plant(serverLevel, pot, serverLevel.getRandom().nextInt(4))) return InteractionResult.PASS;
 		stack.consume(1, player);
 
-		serverLevel.playSound(null, pot, SoundEvents.MOSS_PLACE, SoundSource.BLOCKS, 0.8F, 1.2F);
+		serverLevel.playSound(null, pot, SoundEvents.MOSS.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8F, 1.2F);
 		return InteractionResult.SUCCESS;
 	}
 
