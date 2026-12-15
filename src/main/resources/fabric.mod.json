@@ -8,7 +8,8 @@
     "justfatlard"
   ],
   "contact": {
-    "sources": "https://github.com/fatlard1993/bonsai-saplings"
+    "sources": "https://github.com/fatlard1993/bonsai-saplings",
+    "issues": "https://github.com/fatlard1993/bonsai-saplings/issues"
   },
   "license": "MIT",
   "icon": "assets/bonsai-saplings-justfatlard/icon.png",
