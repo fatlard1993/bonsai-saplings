@@ -1,16 +1,10 @@
 # Bonsai Saplings
 
-A Fabric mod that turns a sapling in a flower pot into a little tree.
-
-## Screenshots
+Put a sapling in a flower pot and it grows a little tree at pot size. Sneak and cut it back with shears and it comes up as a different shape.
 
 ![Every form, potted: each species in a row, cut back into a different shape](screenshot.png)
 
-## What This Mod Does
-
-Put a sapling in a pot and it grows, at pot size. Sneak and cut it back with shears and it comes up as a different shape.
-
-The sapling itself goes out of sight once the tree is up. A potted sapling is a block that draws a sapling, and a sapling poking up through a trunk is the one thing that stops a bonsai reading as a tree, so the pot is emptied and the tree becomes the record of what was planted. It behaves like a full pot all the same: a plant offered to it is refused, an empty hand takes the tree out and hands the sapling back, and breaking the pot drops the sapling with it.
+The sapling goes out of sight once the tree is up, but the pot still counts as full: a plant offered to it is refused, an empty hand takes the tree out and hands the sapling back, and breaking the pot drops the sapling with it.
 
 ## The Shapes
 
@@ -20,7 +14,7 @@ Chunky on purpose. A cell is a sixth of a block and the soil in a pot is a quart
 
 **Sneaking shears step through them in order**: the four quarter turns of the form the tree is wearing, then the next form, then round again. A tree that should face the window can be turned to face it and left there; twelve cuts bring it back to where it started. A pot grown fresh starts on a form and a turn chosen at random.
 
-The wood and leaves are the species' own, worked out from the potted block's name: a potted birch sapling grows birch. A wood set added next version needs no edit here. Only the game's own blocks are looked up, so a sapling from another mod stays an ordinary potted sapling. Poplar, mangrove, azalea and flowering azalea are named individually, being the four that do not follow the rule.
+The wood and leaves are the species' own: a potted birch sapling grows birch. A sapling from another mod stays an ordinary potted sapling.
 
 Four potted things that are not saplings grow too. Bamboo is a grove of canes with their fronds, at different heights, or one tall cane, or one bent over. The red and brown mushrooms grow as the huge ones, a stem under a cap: a toadstool, a flat plate, or two together. The crimson and warped fungi grow as the huge fungi of the nether, a tall stem under a cap of wart: straight, bent, or twinned. Their caps and canes are solid or thin enough to need no block behind them.
 
@@ -50,26 +44,20 @@ An empty pot only. A pot with a tree in it is somebody's tree, and quietly repla
 
 It is never rolled at random and shears never turn a tree into one. A creeper you did not plant is a surprise of the wrong kind.
 
-## How It Is Drawn
-
-Block displays, one per block of the form. A display carries a full transformation and a block does not, and the whole point is a tree at a fraction of block size - nothing actually made of blocks can be smaller than one.
-
-Every leaf gets a second, slightly smaller display inside it: a solid block in the colour of a canopy's shade. A leaf texture is mostly holes, and at this size the holes in a leaf's front and back faces line up, so without the backing you looked straight through the foliage to whatever was behind the pot; a birch, with the holiest leaves and a white trunk, came out bleached. The leaves keep their own colours - the game's own birch olive, spruce blue-green, and the plain foliage green for the rest - and the backing only darkens the holes.
-
-Those displays are also the only record. Nothing stores which pots have trees in them; the trees sitting in them do. Vanilla clients see everything, because a block display is vanilla.
-
 ## Catching Up
 
-A pot filled before this was installed, or one whose tree somebody removed, grows one the first time a player reaches for it. There is deliberately no chunk-load sweep: planting means spawning entities and asking what entities are nearby, and neither belongs anywhere near chunk loading.
+A pot filled before this was installed, or one whose tree somebody removed, grows one the first time a player reaches for it.
 
-## Installing
+## For server owners
 
-Server-side only, and Pandorical is not needed: the little trees are built from vanilla blocks, so players connect with an unmodified client and see them. Singleplayer works too.
+### Installing
 
-## Development
+Server-side only, and Pandorical is not needed: the little trees are built from vanilla blocks, so players connect with an unmodified client and see them, since a block display is vanilla. Singleplayer works too.
 
-Installing and the map of the source are in [DEVELOPMENT.md](DEVELOPMENT.md).
+### Development
 
-## License
+Installing, how the trees are drawn and the map of the source are in [DEVELOPMENT.md](DEVELOPMENT.md).
+
+### License
 
 MIT, see [LICENSE](LICENSE).
