@@ -1,7 +1,7 @@
 {
   "group": "Building",
   "overview": [
-    "Put a sapling in a flower pot and it grows a little tree at pot size. Sneak and cut it back with shears and it comes up as a different shape."
+    "Put a sapling in a flower pot and it grows a little tree at pot size. Sneak and cut it back with shears and it comes up as a different shape. A creeper spawn egg on an empty pot plants a creeper that never moves, hisses or blows up."
   ],
   "versions": {
     "1.0.10": [
