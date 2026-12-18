@@ -1,5 +1,7 @@
 # Bonsai Saplings
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/bonsai-saplings"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Put a sapling in a flower pot and it grows a little tree at pot size. Sneak and cut it back with shears and it comes up as a different shape.
 
 ![Every form, potted: each species in a row, cut back into a different shape](screenshot.png)
