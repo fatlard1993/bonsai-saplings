@@ -8,7 +8,7 @@ Put a sapling in a flower pot and it grows a little tree at pot size. Sneak and 
 
 The sapling goes out of sight once the tree is up, but the pot still counts as full: a plant offered to it is refused, an empty hand takes the tree out and hands the sapling back, and breaking the pot drops the sapling with it.
 
-## The Shapes
+## The shapes
 
 Three for each kind of sapling, drawn after the tree that sapling grows into. A birch is tall and thin with a small head high up; a spruce is a cone; a jungle tree is a bare trunk with everything at the top; an acacia is a flat pad on a bent trunk, or two pads; a dark oak is squat under a head far wider than its trunk; a mangrove stands up on its roots; a cherry hangs a wide head past its own trunk; an azalea is a bush with hardly any trunk. Pale oak grows like dark oak, flowering azalea like azalea, and a sapling nobody has drawn for grows like an oak.
 
@@ -28,15 +28,15 @@ The tall flowers (sunflower, lilac, rose bush, peony and pitcher plant) are plan
 
 Trailing plants grow the way a pothos does, a mound in the pot with strands spilling over the rim: vines on a bed of moss, weeping vines on crimson nylium, and glow berries as cave vines carrying their berries, all planted straight into an empty pot. In a flower pot they spill just over the edge, all round, to one side, or heaped; in a cachepot they hang the whole way down the decorated pot, a curtain all round or a cascade down one face.
 
-## The Cachepot
+## The cachepot
 
 A flower pot put inside a decorated pot, the ordinary way a decorated pot takes things, makes it a cachepot, and a cachepot is planted like a flower pot: the same saplings, fungi, flowers and seeds, straight in. What grows there has the room a flower pot never had. Every kind has two larger forms that only a cachepot grows (an oak with a full crown on branches, a spruce three tiers high, a jungle giant on four trunks, a thicket of bamboo, a bouquet of sunflowers), and it starts on one of them. Sneaking shears step through the small forms and the large. An empty hand takes the plant out and hands it back, and the flower pot stays in the decorated pot.
 
 A flower pot set on top of a decorated pot has the same room, since from outside the two look alike: a flower pot inside a decorated pot is not drawn at all. What it grows stands in the flower pot, and its forms are the cachepot's.
 
-With [better-trees](https://github.com/fatlard1993/better-trees) on the server the canopy is finished the way it finishes a grown tree: the outermost leaves become that species' leaf stairs, stepping down and outward, with the underside turned over and the corners cut. The rule is theirs and the blocks are looked up by name, so nothing here depends on it, and a world without it grows the same trees in cubes.
+With [Better Trees](https://github.com/fatlard1993/better-trees) on the server the canopy is finished the way it finishes a grown tree: the outermost leaves become that species' leaf stairs, stepping down and outward, with the underside turned over and the corners cut. The rule is theirs and the blocks are looked up by name, so nothing here depends on it, and a world without it grows the same trees in cubes.
 
-## The Creeper
+## The creeper
 
 A creeper has always been half topiary: a green thing on four legs that turns up in a garden uninvited. **Right-click an empty flower pot with a creeper spawn egg** and you get the shape without the consequences.
 
@@ -46,7 +46,7 @@ An empty pot only. A pot with a tree in it is somebody's tree, and quietly repla
 
 It is never rolled at random and shears never turn a tree into one. A creeper you did not plant is a surprise of the wrong kind.
 
-## Catching Up
+## Catching up
 
 A pot filled before this was installed, or one whose tree somebody removed, grows one the first time a player reaches for it.
 
@@ -54,7 +54,7 @@ A pot filled before this was installed, or one whose tree somebody removed, grow
 
 ### Installing
 
-Server-side only, and Pandorical is not needed: the little trees are built from vanilla blocks, so players connect with an unmodified client and see them, since a block display is vanilla. Singleplayer works too.
+Server-side only, beside [Fabric API](https://modrinth.com/mod/fabric-api), and Pandorical is not needed: the little trees are block displays of vanilla blocks, so players connect with an unmodified client and see them. Singleplayer works too.
 
 ### Development
 
