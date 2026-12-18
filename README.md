@@ -4,7 +4,7 @@
 
 Put a sapling in a flower pot and it grows a little tree at pot size. Sneak and cut it back with shears and it comes up as a different shape.
 
-![Every form, potted: each species in a row, cut back into a different shape](screenshot.png)
+![Every form, potted: each species in a row, cut back into a different shape](screenshots/potted-forms.jpg)
 
 The sapling goes out of sight once the tree is up, but the pot still counts as full: a plant offered to it is refused, an empty hand takes the tree out and hands the sapling back, and breaking the pot drops the sapling with it.
 
