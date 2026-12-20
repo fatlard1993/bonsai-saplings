@@ -4,9 +4,6 @@
     "Put a sapling in a flower pot and it grows a little tree at pot size. Sneak and cut it back with shears and it comes up as a different shape. A creeper spawn egg on an empty pot plants a creeper that never moves, hisses or blows up."
   ],
   "versions": {
-    "1.0.13": [
-      "The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
-    ],
     "1.0.11": [
       "A creeper spawn egg on an empty flower pot plants a creeper topiary: a real creeper at tree height that never moves, hisses or blows up."
     ],
