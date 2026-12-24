@@ -163,6 +163,18 @@ public record BonsaiShape(String name, List<Cell> cells) {
 		return shell(inside, -reach, reach, from, to, -reach, reach);
 	}
 
+	/** A cone round a trunk of four, every other layer drawn in under the skirt above it. */
+	private static List<Cell> skirts(int from, int to, double base) {
+		java.util.function.Predicate<int[]> inside = c -> {
+			if (c[1] < from || c[1] > to) return false;
+			double taper = base - (base - 1) * (c[1] - from) / (to - from);
+			double r = Math.max(0.75, (c[1] - from) % 2 == 0 ? taper : taper - 0.9);
+			return (c[0] - 0.5) * (c[0] - 0.5) + (c[2] - 0.5) * (c[2] - 0.5) <= r * r;
+		};
+		int reach = (int) Math.ceil(base) + 1;
+		return shell(inside, -reach, reach, from, to, -reach, reach);
+	}
+
 	/** A flat round pad of foliage one cell thick. */
 	private static List<Cell> pad(double cx, int y, double cz, double r) {
 		List<Cell> out = new java.util.ArrayList<>();
@@ -371,7 +383,8 @@ public record BonsaiShape(String name, List<Cell> cells) {
 
 	private static final List<BonsaiShape> SPRUCE_LARGE = List.of(
 		form("spruce_giant", post(0, 0, 0, 11), cone(2, 12, 3.6), leaf(0, 13, 0)),
-		form("spruce_tiered", post(0, 0, 0, 10), cone(3, 5, 3), cone(6, 8, 2.3), cone(9, 11, 1.5), leaf(0, 12, 0)));
+		form("spruce_tiered", post(0, 0, 0, 4), post(1, 0, 0, 4), post(0, 0, 1, 4), post(1, 0, 1, 4),
+			skirts(3, 11, 3.6), leaf(0, 12, 0)));
 
 	private static final List<BonsaiShape> JUNGLE_LARGE = List.of(
 		form("jungle_giant", post(0, 0, 0, 9), post(1, 0, 0, 9), post(0, 0, 1, 9), post(1, 0, 1, 9),

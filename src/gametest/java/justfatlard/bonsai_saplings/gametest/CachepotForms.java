@@ -1,5 +1,7 @@
 package justfatlard.bonsai_saplings.gametest;
 
+import justfatlard.bonsai_saplings.mixin.BlockDisplayAccessor;
+import justfatlard.pandorical.gametest.Pictures;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
@@ -11,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -77,6 +80,35 @@ public final class CachepotForms implements FabricClientGameTest {
 			String raised = server.computeOnServer(s -> describe(s.overworld(), onTop));
 			check(raised.contains("oak_grand") || raised.contains("oak_twin"),
 				"a flower pot on a decorated pot grew a small form: " + raised);
+
+			// The tiered spruce, reached by shears like any other, stands on four trunks.
+			BlockPos spruce = pot.south(4);
+			server.runOnServer(s -> {
+				ServerLevel level = s.overworld();
+				level.setBlockAndUpdate(spruce.below(), Blocks.STONE.defaultBlockState());
+				level.setBlockAndUpdate(spruce, Blocks.DECORATED_POT.defaultBlockState());
+				((DecoratedPotBlockEntity) level.getBlockEntity(spruce)).setTheItem(new ItemStack(Items.FLOWER_POT));
+			});
+			click(server, connection, spruce, new ItemStack(Items.SPRUCE_SAPLING), false);
+			context.waitTicks(5);
+			for (int cut = 0; cut < 20 && !server.computeOnServer(s -> describe(s.overworld(), spruce)).contains("spruce_tiered"); cut++) {
+				click(server, connection, spruce, new ItemStack(Items.SHEARS), true);
+				context.waitTick();
+			}
+			String tiered = server.computeOnServer(s -> describe(s.overworld(), spruce));
+			check(tiered.contains("spruce_tiered"), "the shears did not reach the tiered spruce: " + tiered);
+			int wood = server.computeOnServer(s -> s.overworld().getEntitiesOfClass(Display.BlockDisplay.class,
+				new AABB(spruce).inflate(0, 2, 0), e -> e.entityTags().contains("bonsai_shape_spruce_tiered")
+					&& ((BlockDisplayAccessor) e).bonsai$blockState().is(Blocks.SPRUCE_LOG)).size());
+			check(wood == 16, "the tiered spruce shows " + wood + " logs, not the 16 of four trunks four tall");
+
+			if (!Pictures.wanted()) return;
+			server.runCommand("time set 1000");
+			server.runCommand("gamemode spectator @a");
+			server.runCommand("tp @a %.1f %.1f %.1f 90 8".formatted(spruce.getX() + 4.0, spruce.getY() + 0.9, spruce.getZ() + 0.5));
+			context.waitTicks(60);
+			context.runOnClient(client -> client.gui.hud.getChat().clearMessages(false));
+			context.takeScreenshot("tiered-spruce-bonsai");
 		}
 	}
 
